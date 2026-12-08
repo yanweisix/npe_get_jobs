@@ -1,4 +1,4 @@
-export type WorkflowStatus = 'QUEUED' | 'RUNNING' | 'AWAITING_CONFIRMATION' | 'BLOCKED' | 'COMPLETED' | 'FAILED';
+export type WorkflowStatus = 'QUEUED' | 'RUNNING' | 'STOPPING' | 'CANCELLED' | 'AWAITING_CONFIRMATION' | 'BLOCKED' | 'COMPLETED' | 'FAILED';
 export type WorkflowStage = 'DISCOVER' | 'FILTER' | 'MATCH' | 'CONTACT';
 
 export interface RecruitmentJob {
@@ -165,6 +165,14 @@ export function startWorkflow(platform: string, goalId: number): Promise<Workflo
 
 export function loadWorkflow(taskId: string): Promise<WorkflowSnapshot> {
   return request(`/api/recruitment/workflows/${encodeURIComponent(taskId)}`);
+}
+
+export function loadActiveSearch(platform: string): Promise<WorkflowSnapshot | null> {
+  return request(`/api/recruitment/workflows/active?platform=${encodeURIComponent(platform)}`);
+}
+
+export function stopSearch(taskId: string): Promise<WorkflowSnapshot> {
+  return request(`/api/recruitment/workflows/${encodeURIComponent(taskId)}/stop`, { method: 'POST' });
 }
 
 export function startJobWorkflow(jobRecordId: string): Promise<WorkflowSnapshot> {
